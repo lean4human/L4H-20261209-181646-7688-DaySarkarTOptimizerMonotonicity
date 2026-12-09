@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181646-7688-DaySarkarTOptimizerMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such graph $G$, is there a function $q_G:[0,1]\\to[0,1]$ such that for every $\\beta\\in[0,1]$, $q_G(\\beta)$ maximises $q\\mapsto t(G,T_n^e(q))$ over $q\\in[0,1]$, and $q_G(\\beta_1)\\le q_G(\\beta_2)$ whenever $0\\le\\beta_1\\le\\beta_2\\le1$? At each density, any maximising parameter may be chosen.",
+          "title": "Day–Sarkar Conjecture 2 on monotonicity of the optimal T-graph parameter",
+          "value": "A nondecreasing selection would constrain how the best member of the T-graph family changes as the density rises. Section 5 uses this monotonicity to motivate the proposed order of extremal graph types."
+        },
+        "zh": {
+          "statement": "对每个这样的图 $G$，是否存在函数 $q_G:[0,1]\\to[0,1]$，使得对每个 $\\beta\\in[0,1]$，$q_G(\\beta)$ 都使 $q\\mapsto t(G,T_n^e(q))$ 在 $q\\in[0,1]$ 上取得最大值，并且只要 $0\\le\\beta_1\\le\\beta_2\\le1$，就有 $q_G(\\beta_1)\\le q_G(\\beta_2)$？若最优参数有多个，在该密度可任选其一。",
+          "title": "Day–Sarkar 猜想 2：T 图最优参数的单调性",
+          "value": "若能非递减地选取最优参数，T 图族中的最优成员随边密度变化的方式就会受到限制。原文第 5 节用这一单调性推测极值图类型出现的次序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Nicholas Day",
+          "Amites Sarkar"
+        ],
+        "locator": "arXiv:1910.13465v1, §5, printed p. 14, Conjecture 2 and the preceding definition of the maximising parameter.",
+        "path": "README.md",
+        "prior_credit": "Day and Sarkar posed Conjecture 2 in the 2019 preprint, later published in 2021. The cited TrureTuring result refutes even a nondecreasing selection, using a seven-vertex graph with unique maximisers at densities 10⁻⁶ and 10⁻⁴ whose optimal parameters decrease.",
+        "revision": "668bc2014aa393a2aa8ef7f881c48ff81aefe6d1",
+        "sha256": "f84f4f203d09e6a1abeaf8b8ca22692e0cc4a2f10df356653eddeb6ab5ab81c9"
+      },
+      "state": "preparing",
+      "target_digest": "f9b20032541f819e9c3b74ceadc7d732a195618c564649a1e839c12e435f7295"
+    }
+  }
 }
