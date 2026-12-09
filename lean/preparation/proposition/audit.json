@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes v = 0 and graphs with isolated vertices. The empty graph has the one empty homomorphism for each host order.",
+      "clause": "graph-domain",
+      "conclusion": "A single graph-dependent real function must serve all eligible densities for each graph in this domain.",
+      "definitions": "SimpleGraph on Fin v represents each finite labelled undirected loopless graph after a relabelling.",
+      "dependencies": "The graph type and finite vertex labels come from Mathlib. No restriction from Lemma 2 is imported into Conjecture 2.",
+      "hypotheses": "The source places no connectedness, degree, positive-order or nonisolation condition on the quantified graph.",
+      "nonvacuity": "The domain includes both the elementary edgeless cases and graphs containing edges, so the outer universal quantifier is substantive.",
+      "quantifiers": "For each natural order v the target quantifies over every graph on Fin v, and a selection may depend on that graph.",
+      "scope_and_credit": "This binds the arbitrary labelled graph in Day and Sarkar’s conjecture as proposed in 2019 and published in 2021.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At beta zero every vertex is asymptotically blue. At beta one the blue share is zero. Setting q to zero or one gives the quasi-star or quasi-clique endpoint, respectively.",
+      "clause": "shares-and-edge-density",
+      "conclusion": "The limiting edge density is (y + r)^2 + 2*r*b, which equals beta by expanding the paper’s weights and using y + r + b = 1.",
+      "definitions": "The formula lines give the yellow weight as sqrt(beta) times q, the red weight as one minus the common radical, and the blue weight as the radical minus the yellow weight.",
+      "dependencies": "The correspondence uses the real square root and elementary arithmetic. The target computes y and r to allocate vertices and obtains b from their remainder.",
+      "hypotheses": "For beta and q in the stated domain the common radicand is at least beta times q squared. All three weights are nonnegative and sum to one.",
+      "nonvacuity": "For example beta = 1/4 and q = 1/2 have all three shares positive, so the three classes are not restricted to degenerate assignments.",
+      "quantifiers": "The three weights are functions of each pair beta and q. The statement subsequently restricts both real inputs to the closed unit interval.",
+      "scope_and_credit": "The shares and the asymptotic normalization e = beta*n^2/2 are from §2, p. 4 and Figure 1 of Day and Sarkar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-sized classes are allowed. At n = 0 all three classes are empty, while the normalized limit only depends on the tail of positive orders.",
+      "clause": "finite-rounding",
+      "conclusion": "The two floors change their ideal sizes by less than one each and the blue remainder by less than two, preserving all limiting shares.",
+      "definitions": "The first cutoff assigns yellow and the second cutoff adds exactly the red floor. The remaining labels are blue.",
+      "dependencies": "This uses the Mathlib natural floor and Fin labels. The bounded size errors disappear in the normalized homomorphism limit of Lemma 1.",
+      "hypotheses": "Nonnegative weights summing to one ensure the natural floors coincide with the stated rounded sizes and their sum is at most n.",
+      "nonvacuity": "For positive shares and large n the rounding produces nonempty parts, and the remainder rule also gives a well-defined partition at every small n.",
+      "quantifiers": "For every natural order n, the two initial intervals of the label set Fin n assign all target vertices to three classes.",
+      "scope_and_credit": "Day and Sarkar explicitly suppress floors in §2 for asymptotics. The yellow/red floors and blue remainder are the formalization convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule covers empty parts and singleton cliques. An all-blue host is edgeless and an all-red host is complete.",
+      "clause": "adjacency",
+      "conclusion": "The graph contains both clique parts and all red cross edges, with no blue-blue edges, yellow-blue edges or loops.",
+      "definitions": "Codes zero, one and two stand for red, yellow and blue. Distinct vertices are adjacent when both are yellow or at least one is red.",
+      "dependencies": "SimpleGraph provides the undirected loopless representation. The clause uses the frozen vertexClass map and no extremal assumption.",
+      "hypotheses": "The host graph is simple, so both the class rule and the inequality of vertex labels are required for an edge.",
+      "nonvacuity": "For a host containing distinct red and blue labels the cross pair is an edge, whereas distinct blue labels give a nonedge.",
+      "quantifiers": "The rule determines adjacency for every pair of vertex labels at each n and every admissible beta and q.",
+      "scope_and_credit": "The adjacency construction comes from the three-part graph and Figure 1 in Day and Sarkar §2, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty source has one map to any host. With a nonempty source and empty host the set of maps is empty.",
+      "clause": "homomorphism-count",
+      "conclusion": "The subtype cardinality gives the homomorphism count in §2, allowing the noninjective maps specified there.",
+      "definitions": "Nat.card counts the subtype of functions whose images of adjacent vertices are adjacent in the host graph.",
+      "dependencies": "Finiteness follows from the Fin vertex sets. The definition uses the graph adjacency relations and does not use optimizer existence.",
+      "hypotheses": "There is no global injectivity condition and no condition on images of source nonedges. Host looplessness precludes identification of adjacent vertices.",
+      "nonvacuity": "At positive host order an edgeless source has all maps admissible, including maps identifying distinct isolated vertices.",
+      "quantifiers": "The count ranges over all functions from the v source vertices to the n host vertices. Edge preservation is required for each source vertex pair.",
+      "scope_and_credit": "The source definition is Day and Sarkar §2, p. 3. The target literally counts its allowed maps.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any issue with division at n = 0 is confined to a finite initial segment. For v = 0 the density is one, including at beta endpoints.",
+      "clause": "normalized-limit",
+      "conclusion": "The resulting function of q is the objective optimized in the target. Lemma 1 identifies its values with the finite sum of products of shares.",
+      "definitions": "tDens is the limit of the real coercion of the homomorphism count divided by the host order to the power v.",
+      "dependencies": "The mathematics uses §2 and §3 Lemma 1. The fixed upstream result invokes ThreeClassHomomorphismLimit.tDens_eq_weightingSum for its witness.",
+      "hypotheses": "The limit statement uses the rounded T-family at fixed inputs. Lemma 1 covers the whole closed square, including zero limiting class sizes.",
+      "nonvacuity": "The density is well defined because the class proportions converge and maps with collisions of adjacent endpoints have vanishing normalized contribution. An edgeless source gives density one.",
+      "quantifiers": "For each fixed finite graph and admissible fixed beta and q, the natural host orders tend to infinity in the atTop filter.",
+      "scope_and_credit": "Day and Sarkar supply the limiting objective and Lemma 1. The literal limit definition is used in the later Lean disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are included for beta and q. Ties, including when the objective is constant, may be resolved in any way compatible with the joint statement.",
+      "clause": "maximiser-selection",
+      "conclusion": "IsMaxOn asks for attainment of the supremum within the T-family at that density. Membership separately ensures that the selected point is admissible.",
+      "definitions": "The total real function qf represents the interval selection through its restricted input condition and explicit in-range output conjunct.",
+      "dependencies": "IsMaxOn and Set.Icc encode §5’s definition using the frozen tDens. No equality with the unrestricted upper profile is assumed.",
+      "hypotheses": "The hypotheses for evaluating the condition are beta in the closed unit interval and competing parameters in the same interval, with no uniqueness condition.",
+      "nonvacuity": "The interval is nonempty and compact. Lemma 1 makes the objective a continuous function of q there, so pointwise maximizers exist.",
+      "quantifiers": "One function is chosen after the graph and before the universal density quantifier. At each density its objective is compared with every competing q in the interval.",
+      "scope_and_credit": "This is the definition before Day and Sarkar Conjecture 2 in §5, p. 14. Equality with the unrestricted profile is their Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal densities give equality, and endpoints are compared with interior points. The fixed counterexample compares distinct strictly interior densities.",
+      "clause": "nondecreasing-direction",
+      "conclusion": "A larger density must have a weakly larger selected parameter, with equality allowed. The frozen proposition is affirmative and its negation is the disproof goal.",
+      "definitions": "MonotoneOn uses weak order on inputs and outputs. This gives the weakest reading of the paper’s word increasing when maximizers may tie.",
+      "dependencies": "The obligation depends on the preceding pointwise maximizer conjunct. It uses no classification assumption, differentiability, continuity of the selection or strict monotonicity.",
+      "hypotheses": "Both densities must lie in the closed unit interval and the first density is at most the second. The condition applies to the maximizing selection.",
+      "nonvacuity": "A constant selection works when the objective is constant. The fixed seven-vertex example forces strictly reversed maximizers at two densities, defeating every selection.",
+      "quantifiers": "MonotoneOn compares all pairs of ordered densities in the same interval using the same graph-dependent maximizing selection.",
+      "scope_and_credit": "Day and Sarkar posed Conjecture 2 in §5. TrureTuring’s fixed result refutes its weak selection reading. Nagy’s second question about the quasi-star and quasi-clique has separate attribution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af9cd4605320ca11d225ab667c48d6c28d30dc1daacf2a0bc3b36c914077d7b1",
+  "repository": "lean4human/L4H-20261209-181646-7688-DaySarkarTOptimizerMonotonicity",
+  "reviewer_operation": "site-review-Gy1v1AFZP66ANGeIQt9DSg74Tk5QteRZAqJuRNzoTnQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "We checked the full §5 definition of the maximizing parameter and the complete sentence of Conjecture 2 against the frozen statement, as well as the graph and homomorphism definitions in §2 and the limit formula of §3 Lemma 1. The eight clauses cover the graph domain, part weights, rounding, adjacency, homomorphism count, literal normalized limit, simultaneous maximizing selection, and order direction. The publication records both density and parameter endpoints and leaves ties free. Conjectures 1 and 3 and the nearby classification questions concern additional assertions outside this target.",
+  "source_digest": "f84f4f203d09e6a1abeaf8b8ca22692e0cc4a2f10df356653eddeb6ab5ab81c9",
+  "target_id": "proposition"
+}

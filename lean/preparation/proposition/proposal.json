@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite labelled simple graph with $v$ vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ (v : ℕ) (G : SimpleGraph (Fin v)), ∃ qf : ℝ → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite labelled simple graph with $v$ vertices. For $\\beta,q\\in[0,1]$, construct an $n$-vertex graph $T_n^e(q)$, with $e=\\beta n^2/2$ the asymptotic edge count, from yellow, red and blue parts with limiting proportions\n$$\ny=\\sqrt{\\beta}\\,q,\\qquad r=1-\\sqrt{1-\\beta(1-q^2)},\\qquad b=\\sqrt{1-\\beta(1-q^2)}-\\sqrt{\\beta}\\,q.\n$$",
+      "id": "shares-and-edge-density",
+      "lean_fragment": "noncomputable def DaySarkarTOptimizer.yW (beta q : ℝ) : ℝ := Real.sqrt beta * q\nnoncomputable def DaySarkarTOptimizer.rW (beta q : ℝ) : ℝ := 1 - Real.sqrt (1 - beta * (1 - q ^ 2))\nnoncomputable def DaySarkarTOptimizer.bW (beta q : ℝ) : ℝ :=\n  Real.sqrt (1 - beta * (1 - q ^ 2)) - Real.sqrt beta * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the yellow and red sizes to be $\\lfloor yn\\rfloor$ and $\\lfloor rn\\rfloor$, and put the remaining vertices in the blue part.",
+      "id": "finite-rounding",
+      "lean_fragment": "noncomputable def DaySarkarTOptimizer.vertexClass (beta q : ℝ) (n : ℕ) (i : Fin n) : Fin 3 :=\n  if i.val < ⌊DaySarkarTOptimizer.yW beta q * n⌋₊ then 1\n  else if i.val < ⌊DaySarkarTOptimizer.yW beta q * n⌋₊ + ⌊DaySarkarTOptimizer.rW beta q * n⌋₊ then 0 else 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The yellow and red parts are cliques, the blue part is independent, every red vertex is adjacent to every yellow and blue vertex, and there are no yellow–blue edges.",
+      "id": "adjacency",
+      "lean_fragment": "noncomputable def DaySarkarTOptimizer.classAllowed (a b : Fin 3) : Prop :=\n  (a = 1 ∧ b = 1) ∨ (a = 0 ∧ b = 0) ∨ a = 0 ∨ b = 0\n\n/-- The loopless three-part graph of Day and Sarkar, §2, p. 4. -/\nnoncomputable def DaySarkarTOptimizer.tGraph (beta q : ℝ) (n : ℕ) : SimpleGraph (Fin n) where\n  Adj i j := i ≠ j ∧ DaySarkarTOptimizer.classAllowed (DaySarkarTOptimizer.vertexClass beta q n i) (DaySarkarTOptimizer.vertexClass beta q n j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "counting all adjacency-preserving maps, including noninjective ones.",
+      "id": "homomorphism-count",
+      "lean_fragment": "noncomputable def DaySarkarTOptimizer.homCount {v n : ℕ} (G : SimpleGraph (Fin v)) (H : SimpleGraph (Fin n)) : ℕ :=\n  Nat.card {f : Fin v → Fin n // ∀ i j, G.Adj i j → H.Adj (f i) (f j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $t(G,T_n^e(q))$ as the limit of $\\operatorname{hom}(G,T_n^e(q))/n^v$ as $n\\to\\infty$",
+      "id": "normalized-limit",
+      "lean_fragment": "noncomputable def DaySarkarTOptimizer.tDens {v : ℕ} (G : SimpleGraph (Fin v)) (beta q : ℝ) : ℝ :=\n  limUnder Filter.atTop (fun n : ℕ => (DaySarkarTOptimizer.homCount G (DaySarkarTOptimizer.tGraph beta q n) : ℝ) / (n : ℝ)^v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such graph $G$, is there a function $q_G:[0,1]\\to[0,1]$ such that for every $\\beta\\in[0,1]$, $q_G(\\beta)$ maximises $q\\mapsto t(G,T_n^e(q))$ over $q\\in[0,1]$",
+      "id": "maximiser-selection",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ (v : ℕ) (G : SimpleGraph (Fin v)), ∃ qf : ℝ → ℝ,\n  (∀ beta ∈ Set.Icc (0 : ℝ) 1, qf beta ∈ Set.Icc (0 : ℝ) 1 ∧\n    IsMaxOn (DaySarkarTOptimizer.tDens G beta) (Set.Icc 0 1) (qf beta)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$q_G(\\beta_1)\\le q_G(\\beta_2)$ whenever $0\\le\\beta_1\\le\\beta_2\\le1$",
+      "id": "nondecreasing-direction",
+      "lean_fragment": "MonotoneOn qf (Set.Icc 0 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-668bc2014aa393a2aa8ef7f881c48ff81aefe6d1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition spells out the rounded host graphs, literal homomorphism limit, and one graph-dependent selection of maximizers on the closed unit interval. The independent review checks correspondence to Conjecture 2.",
+      "credit": "A. Nicholas Day and Amites Sarkar posed Conjecture 2 in their 2019 preprint, published in 2021. The later fixed TrureTuring declaration supplies a disproof of the weak selection reading.",
+      "motivation": "A nondecreasing optimizer selection would constrain how the best member of the T family changes as edge density rises. Section 5 uses it in discussing possible orders of extremal types.",
+      "statement": "For every such graph $G$, is there a function $q_G:[0,1]\\to[0,1]$ such that for every $\\beta\\in[0,1]$, $q_G(\\beta)$ maximises $q\\mapsto t(G,T_n^e(q))$ over $q\\in[0,1]$, and $q_G(\\beta_1)\\le q_G(\\beta_2)$ whenever $0\\le\\beta_1\\le\\beta_2\\le1$? At each density, any maximising parameter may be chosen.",
+      "title": "Day–Sarkar Conjecture 2 on monotonicity of the optimal T-graph parameter"
+    },
+    "zh": {
+      "contribution": "冻结命题显式定义取整后的宿主图和同态密度极限，并要求每张源图在闭单位区间内统一选取最优参数。独立审核核对其与猜想 2 的对应。",
+      "credit": "A. Nicholas Day 与 Amites Sarkar 在 2019 年预印本中提出猜想 2，期刊版发表于 2021 年。TrureTuring 的固定声明后来否证了较弱的非递减选择版本。",
+      "motivation": "若可非递减地选取最优参数，就能限制 T 图族内的最优成员随边密度改变的方式。论文第 5 节据此讨论极值图类型可能出现的顺序。",
+      "statement": "对每个这样的图 $G$，是否存在函数 $q_G:[0,1]\\to[0,1]$，使得对每个 $\\beta\\in[0,1]$，$q_G(\\beta)$ 都使 $q\\mapsto t(G,T_n^e(q))$ 在 $q\\in[0,1]$ 上取得最大值，并且只要 $0\\le\\beta_1\\le\\beta_2\\le1$，就有 $q_G(\\beta_1)\\le q_G(\\beta_2)$？若最优参数有多个，在该密度可任选其一。",
+      "title": "Day–Sarkar 猜想 2：T 图最优参数的单调性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181646-7688-DaySarkarTOptimizerMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Include beta and q equal to either endpoint, ties, and orders with isolated or no vertices. Zero host order has no effect on the atTop limit.",
+    "correspondence": {
+      "conclusion": "Each graph admits one nondecreasing function choosing an in-range global maximizer within the T-family at every density.",
+      "correspondence": "The frozen proposition quantifies over the graph, then one selection, then all admissible densities. Membership and IsMaxOn express attainment. MonotoneOn expresses the displayed weak-order condition.",
+      "definitions": "A finite labelled simple graph is represented on Fin v. The three-part host and normalized homomorphism limit are taken from §2, with natural floors and a remainder realizing the paper’s proportions.",
+      "hypotheses": "Graph order is arbitrary. Both edge density and competing parameters lie in the closed unit interval. There is no hypothesis of uniqueness, nonisolation or connectedness.",
+      "reviewer": "site-review-Gy1v1AFZP66ANGeIQt9DSg74Tk5QteRZAqJuRNzoTnQ",
+      "scope": "This is the weakest selection reading of the wording increasing. Conjectures 1 and 3 concern value profiles and are distinct. The original paper refutes Nagy’s older quasi-star/quasi-clique proposition, whereas TrureTuring later refutes this Conjecture 2.",
+      "source_statement": "Day and Sarkar, arXiv:1910.13465v1, §5, printed p. 14, the definition of q(G_l, beta) and Conjecture 2. Definitions are in §2, pp. 3–4 and Lemma 1, p. 5."
+    },
+    "dependencies": "The frozen target imports only Mathlib. Source correspondence uses §2 and §3 Lemma 1. The separate candidate disproof references the fixed TrureTuring declaration and requires repository CI.",
+    "domains": "Natural graph orders, finite label sets, and real density and parameter values in the closed unit interval. The function’s values outside that interval are unconstrained.",
+    "nonvacuity": "The T-family exists throughout the interval. Lemma 1 and compactness give a pointwise maximum. Joint monotonicity is an additional condition and is refuted by the recorded interior two-density example.",
+    "preparer": "site-publication-668bc2014aa393a2aa8ef7f881c48ff81aefe6d1",
+    "reviewer": "site-review-Gy1v1AFZP66ANGeIQt9DSg74Tk5QteRZAqJuRNzoTnQ",
+    "source_sha256": "f84f4f203d09e6a1abeaf8b8ca22692e0cc4a2f10df356653eddeb6ab5ab81c9",
+    "target_digest": "f9b20032541f819e9c3b74ceadc7d732a195618c564649a1e839c12e435f7295"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Nicholas Day",
+      "Amites Sarkar"
+    ],
+    "locator": "arXiv:1910.13465v1, §5, printed p. 14, Conjecture 2 and the preceding definition of the maximising parameter.",
+    "path": "README.md",
+    "prior_credit": "Day and Sarkar posed Conjecture 2 in the 2019 preprint, later published in 2021. The cited TrureTuring result refutes even a nondecreasing selection, using a seven-vertex graph with unique maximisers at densities 10⁻⁶ and 10⁻⁴ whose optimal parameters decrease.",
+    "revision": "668bc2014aa393a2aa8ef7f881c48ff81aefe6d1",
+    "sha256": "f84f4f203d09e6a1abeaf8b8ca22692e0cc4a2f10df356653eddeb6ab5ab81c9"
+  },
+  "source_digest": "f84f4f203d09e6a1abeaf8b8ca22692e0cc4a2f10df356653eddeb6ab5ab81c9",
+  "sources": {
+    "README.md": {
+      "sha256": "f84f4f203d09e6a1abeaf8b8ca22692e0cc4a2f10df356653eddeb6ab5ab81c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\n\n/-- Limiting shares of the yellow, red and blue parts. -/\nnoncomputable def DaySarkarTOptimizer.yW (beta q : ℝ) : ℝ := Real.sqrt beta * q\nnoncomputable def DaySarkarTOptimizer.rW (beta q : ℝ) : ℝ := 1 - Real.sqrt (1 - beta * (1 - q ^ 2))\nnoncomputable def DaySarkarTOptimizer.bW (beta q : ℝ) : ℝ :=\n  Real.sqrt (1 - beta * (1 - q ^ 2)) - Real.sqrt beta * q\n\n/-- The yellow and red part sizes use natural floors. The blue part is the remainder. -/\nnoncomputable def DaySarkarTOptimizer.vertexClass (beta q : ℝ) (n : ℕ) (i : Fin n) : Fin 3 :=\n  if i.val < ⌊DaySarkarTOptimizer.yW beta q * n⌋₊ then 1\n  else if i.val < ⌊DaySarkarTOptimizer.yW beta q * n⌋₊ + ⌊DaySarkarTOptimizer.rW beta q * n⌋₊ then 0 else 2\n\n/-- Allowed colour pairs, with red, yellow and blue coded by 0, 1 and 2. -/\nnoncomputable def DaySarkarTOptimizer.classAllowed (a b : Fin 3) : Prop :=\n  (a = 1 ∧ b = 1) ∨ (a = 0 ∧ b = 0) ∨ a = 0 ∨ b = 0\n\n/-- The loopless three-part graph of Day and Sarkar, §2, p. 4. -/\nnoncomputable def DaySarkarTOptimizer.tGraph (beta q : ℝ) (n : ℕ) : SimpleGraph (Fin n) where\n  Adj i j := i ≠ j ∧ DaySarkarTOptimizer.classAllowed (DaySarkarTOptimizer.vertexClass beta q n i) (DaySarkarTOptimizer.vertexClass beta q n j)\n  symm := ⟨by\n    intro i j h\n    rcases h with ⟨hne,h⟩\n    refine ⟨hne.symm, ?_⟩\n    rcases h with h | h | h | h\n    · exact Or.inl ⟨h.2,h.1⟩\n    · exact Or.inr (Or.inl ⟨h.2,h.1⟩)\n    · exact Or.inr (Or.inr (Or.inr h))\n    · exact Or.inr (Or.inr (Or.inl h))⟩\n  loopless := ⟨by intro i h; exact h.1 rfl⟩\n\n/-- The number of edge-preserving maps, including noninjective maps. -/\nnoncomputable def DaySarkarTOptimizer.homCount {v n : ℕ} (G : SimpleGraph (Fin v)) (H : SimpleGraph (Fin n)) : ℕ :=\n  Nat.card {f : Fin v → Fin n // ∀ i j, G.Adj i j → H.Adj (f i) (f j)}\n\n/-- The limiting homomorphism density from Day and Sarkar, §2, p. 3. -/\nnoncomputable def DaySarkarTOptimizer.tDens {v : ℕ} (G : SimpleGraph (Fin v)) (beta q : ℝ) : ℝ :=\n  limUnder Filter.atTop (fun n : ℕ => (DaySarkarTOptimizer.homCount G (DaySarkarTOptimizer.tGraph beta q n) : ℝ) / (n : ℝ)^v)\n\n/-- Day–Sarkar Conjecture 2: a nondecreasing selection of maximisers. -/\ndef wishpool_target_prop : Prop := ∀ (v : ℕ) (G : SimpleGraph (Fin v)), ∃ qf : ℝ → ℝ,\n  (∀ beta ∈ Set.Icc (0 : ℝ) 1, qf beta ∈ Set.Icc (0 : ℝ) 1 ∧\n    IsMaxOn (DaySarkarTOptimizer.tDens G beta) (Set.Icc 0 1) (qf beta)) ∧\n  MonotoneOn qf (Set.Icc 0 1)\n",
+    "state": "preparing",
+    "target_digest": "f9b20032541f819e9c3b74ceadc7d732a195618c564649a1e839c12e435f7295"
+  },
+  "target_id": "proposition"
+}
