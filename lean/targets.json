@@ -24,6 +24,30 @@
           "value": "若能非递减地选取最优参数，T 图族中的最优成员随边密度变化的方式就会受到限制。原文第 5 节用这一单调性推测极值图类型出现的次序。"
         }
       },
+      "review": {
+        "boundary_cases": "Include beta and q equal to either endpoint, ties, and orders with isolated or no vertices. Zero host order has no effect on the atTop limit.",
+        "correspondence": {
+          "conclusion": "Each graph admits one nondecreasing function choosing an in-range global maximizer within the T-family at every density.",
+          "correspondence": "The frozen proposition quantifies over the graph, then one selection, then all admissible densities. Membership and IsMaxOn express attainment. MonotoneOn expresses the displayed weak-order condition.",
+          "definitions": "A finite labelled simple graph is represented on Fin v. The three-part host and normalized homomorphism limit are taken from §2, with natural floors and a remainder realizing the paper’s proportions.",
+          "hypotheses": "Graph order is arbitrary. Both edge density and competing parameters lie in the closed unit interval. There is no hypothesis of uniqueness, nonisolation or connectedness.",
+          "reviewer": "site-review-Gy1v1AFZP66ANGeIQt9DSg74Tk5QteRZAqJuRNzoTnQ",
+          "scope": "This is the weakest selection reading of the wording increasing. Conjectures 1 and 3 concern value profiles and are distinct. The original paper refutes Nagy’s older quasi-star/quasi-clique proposition, whereas TrureTuring later refutes this Conjecture 2.",
+          "source_statement": "Day and Sarkar, arXiv:1910.13465v1, §5, printed p. 14, the definition of q(G_l, beta) and Conjecture 2. Definitions are in §2, pp. 3–4 and Lemma 1, p. 5."
+        },
+        "dependencies": "The frozen target imports only Mathlib. Source correspondence uses §2 and §3 Lemma 1. The separate candidate disproof references the fixed TrureTuring declaration and requires repository CI.",
+        "domains": "Natural graph orders, finite label sets, and real density and parameter values in the closed unit interval. The function’s values outside that interval are unconstrained.",
+        "evidence": {
+          "audit_sha256": "df4c89ed235de36a9be5e8a062ea9b8c064cdcbe78df374cc84ba8be4e0d754a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af9cd4605320ca11d225ab667c48d6c28d30dc1daacf2a0bc3b36c914077d7b1"
+        },
+        "nonvacuity": "The T-family exists throughout the interval. Lemma 1 and compactness give a pointwise maximum. Joint monotonicity is an additional condition and is refuted by the recorded interior two-density example.",
+        "preparer": "site-publication-668bc2014aa393a2aa8ef7f881c48ff81aefe6d1",
+        "reviewer": "site-review-Gy1v1AFZP66ANGeIQt9DSg74Tk5QteRZAqJuRNzoTnQ",
+        "source_sha256": "f84f4f203d09e6a1abeaf8b8ca22692e0cc4a2f10df356653eddeb6ab5ab81c9",
+        "target_digest": "f9b20032541f819e9c3b74ceadc7d732a195618c564649a1e839c12e435f7295"
+      },
       "source": {
         "authors": [
           "A. Nicholas Day",
@@ -35,7 +59,7 @@
         "revision": "668bc2014aa393a2aa8ef7f881c48ff81aefe6d1",
         "sha256": "f84f4f203d09e6a1abeaf8b8ca22692e0cc4a2f10df356653eddeb6ab5ab81c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f9b20032541f819e9c3b74ceadc7d732a195618c564649a1e839c12e435f7295"
     }
   }
